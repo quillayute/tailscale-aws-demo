@@ -1,6 +1,6 @@
 Hi, I’m Todd.  Welcome to my take home assignment for the Tailscale Solutions Engineer.  Let me walk you through what we (me and Claude) built together: a private web service over Tailscale, using AWS and Terraform.
 
-# **Overview**
+## **Overview**
 
 I deployed a web server on AWS that has no public IP, and is reachable only over the Tailscale network. A subnet router makes the private subnet available to the tailnet, and a second server that isn't on the tailnet shows the route works. I used Terraform for deployment.
 
@@ -43,20 +43,20 @@ None of the servers has a public IP, so none can be reached from outside the tai
 * A Tailscale account and a device on the tailnet to test from.  
 * Tags defined in the tailnet policy before the auth keys are created.
 
-  ## **What worked well**
+## **What worked well**
 
 * Terraform made the environment easy to destroy and rebuild, which I did more than once.  Several times, actually, as Terraform was relatively new to me.  
 * Tags keep access rules about roles instead of IP addresses.  
 * Advertising only the private subnet keeps exposure explicit.
 
-  ## **What was difficult or surprising**
+## **What was difficult or surprising**
 
 * In general, there was a misstep here or there, but nothing too major.  I’m not an expert with AWS/EC2, and I was surprised how clunky the interface is.  (Tailscale’s admin console is a pretty good UX IMO\!)  
 * An AWS Organizations policy blocked EC2 actions in the first regions I tried, so I had to find the region the account allowed.  Again, more AWS clunkiness.  
 * A failed boot script showed no visible error until I read the instance's cloud-init log.  
 * Tags must exist in the policy before an auth key can use them.
 
-  ## **What I would do differently**
+## **What I would do differently**
 
 * Honestly, this being my first time doing something like this \- I was just glad it worked.  Claude’s recommendations included:  
   * Use remote, encrypted Terraform state, since local state contains the auth keys (I would guess this just adds another layer of security)  
@@ -65,7 +65,7 @@ None of the servers has a public IP, so none can be reached from outside the tai
   * Manage the tailnet policy as code to get the benefit of GitOps  
     
 
-**AI assistance**
+## **AI assistance**
 
 * I tried as much as possible to be hands on, even if that meant things were a little more tedious.  It helped me get better acquainted with the Tailscale admin console itself; I typically even go so far as to physically type things in rather than copy/paste from docs or Claude because it gives it that ‘muscle memory’ touch.  
 * I leveraged Claude to plan the architecture, draft the Terraform, and troubleshoot errors along the way.  

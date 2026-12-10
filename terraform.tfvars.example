@@ -1,0 +1,7 @@
+# Prefer environment variables so keys never touch disk or git:
+#   export TF_VAR_ts_authkey_webserver="tskey-auth-..."
+#   export TF_VAR_ts_authkey_router="tskey-auth-..."
+#
+# If you use a tfvars file instead, copy this to terraform.tfvars and add it to .gitignore.
+ts_authkey_webserver = "tskey-auth-REPLACE-ME"
+ts_authkey_router    = "tskey-auth-REPLACE-ME"

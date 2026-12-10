@@ -1,0 +1,17 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets: never commit variable files that hold auth keys
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Keep the provider lock file committed (do NOT ignore .terraform.lock.hcl)

@@ -1,0 +1,30 @@
+// Example ONLY. Merge these entries into your existing tailnet policy rather than replacing it.
+// Remember that an allow-all rule in your policy will override the restrictions below.
+{
+	"tagOwners": {
+		"tag:webserver":     ["autogroup:admin"],
+		"tag:subnet-router": ["autogroup:admin"],
+	},
+
+	"grants": [
+		// Tailnet members can reach the web server by its Tailscale identity.
+		{"src": ["autogroup:member"], "dst": ["tag:webserver"], "ip": ["tcp:80"]},
+
+		// ...and anything in the advertised private subnet via the subnet router
+		// (match private_subnet_cidr / advertise_routes). This covers the internal app.
+		{"src": ["autogroup:member"], "dst": ["10.0.1.0/24"], "ip": ["tcp:80"]},
+
+		// Tailscale SSH needs network access to port 22 AND an ssh rule below.
+		{"src": ["autogroup:member"], "dst": ["tag:webserver", "tag:subnet-router"], "ip": ["tcp:22"]},
+	],
+
+	// Tailscale SSH: members may SSH to the tagged nodes as any non-root user (e.g. ec2-user).
+	"ssh": [
+		{
+			"action": "accept",
+			"src":    ["autogroup:member"],
+			"dst":    ["tag:webserver", "tag:subnet-router"],
+			"users":  ["autogroup:nonroot"],
+		},
+	],
+}
